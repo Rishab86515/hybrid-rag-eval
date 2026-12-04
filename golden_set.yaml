@@ -1,0 +1,116 @@
+# Golden set: 26 questions with the sections that answer them.
+# `relevant` lists section ids (<doc file stem>#<slug of the ## heading>); after `make ingest`
+# every id is listed in index/chunks.jsonl. A retrieved chunk counts as a hit if its section is listed here.
+# type: literal    = wording/identifiers appear in the doc
+#       paraphrase = same meaning, different words
+#       multi_doc  = the answer needs sections from more than one document
+queries:
+  # ---- literal ----
+  - id: q01
+    type: literal
+    question: How many days of annual leave do full-time employees get?
+    relevant: [hr-leave-policy#annual-leave]
+  - id: q02
+    type: literal
+    question: What does error code ERR-DB-503 mean?
+    relevant: [runbook-db-failover#symptoms]
+  - id: q03
+    type: literal
+    question: What is the hotel cap per night in Zurich?
+    relevant: [expense-policy#travel-and-accommodation]
+  - id: q04
+    type: literal
+    question: Which patronictl command promotes the replica?
+    relevant: [runbook-db-failover#performing-the-failover]
+  - id: q05
+    type: literal
+    question: What is the weekly on-call stipend?
+    relevant: [oncall-handbook#compensation]
+  - id: q06
+    type: literal
+    question: How much of the Project Atlas budget has been spent to date?
+    relevant: [project-atlas-status#budget]
+  - id: q07
+    type: literal
+    question: What are the core collaboration hours?
+    relevant: [remote-work-policy#core-hours]
+  - id: q08
+    type: literal
+    question: When is the peak-season deploy freeze?
+    relevant: [release-process#deploy-windows]
+  - id: q09
+    type: literal
+    question: What is the security hotline extension?
+    relevant: [security-policy#reporting-a-security-incident]
+
+  # ---- paraphrase ----
+  - id: q10
+    type: paraphrase
+    question: My dad passed away. How much paid time off can I take?
+    relevant: [hr-leave-policy#bereavement-and-compassionate-leave]
+  - id: q11
+    type: paraphrase
+    question: I left my work laptop on the train, what should I do?
+    relevant: [security-policy#device-security]
+  - id: q12
+    type: paraphrase
+    question: Will the company pay me back for a speeding ticket I got on a business trip?
+    relevant: [expense-policy#non-reimbursable-items]
+  - id: q13
+    type: paraphrase
+    question: How do we classify how serious a shipment tracking outage is?
+    relevant: [runbook-api-outage#severity-levels]
+  - id: q14
+    type: paraphrase
+    question: We are expecting a baby in spring. How much time off do I get as the main carer?
+    relevant: [hr-leave-policy#parental-leave]
+  - id: q15
+    type: paraphrase
+    question: Can I spend a month working from my family's place in Spain?
+    relevant: [remote-work-policy#working-from-abroad]
+  - id: q16
+    type: paraphrase
+    question: Who needs to sign off a €1,200 reimbursement request?
+    relevant: [expense-policy#approval-limits]
+  - id: q17
+    type: paraphrase
+    question: How fast do I have to react when I get woken up by an alert at night?
+    relevant: [oncall-handbook#response-times]
+  - id: q18
+    type: paraphrase
+    question: Why is the new warehouse system behind schedule?
+    relevant: [project-atlas-status#overall-status, project-atlas-status#risks-and-issues]
+  - id: q19
+    type: paraphrase
+    question: Is it okay to paste a customer's credit card number into a support ticket?
+    relevant: [security-policy#data-classification]
+  - id: q20
+    type: paraphrase
+    question: What should I do on my very first day as a new developer?
+    relevant: [onboarding-engineering#first-day]
+
+  # ---- multi-doc ----
+  - id: q21
+    type: multi_doc
+    question: What do I get for being paged on a weekend while on call?
+    relevant: [oncall-handbook#compensation, hr-leave-policy#public-holidays-and-time-off-in-lieu]
+  - id: q22
+    type: multi_doc
+    question: Can we roll back the tracking API on a Friday during an outage?
+    relevant: [runbook-api-outage#rollback, release-process#emergency-changes, release-process#deploy-windows]
+  - id: q23
+    type: multi_doc
+    question: Who decides whether to fail over the orders database, and what else is that person responsible for?
+    relevant: [runbook-db-failover#initial-checks, oncall-handbook#incident-commander]
+  - id: q24
+    type: multi_doc
+    question: What security setup do I need before I get production access as a new engineer?
+    relevant: [onboarding-engineering#getting-access, security-policy#passwords-and-multi-factor-authentication]
+  - id: q25
+    type: multi_doc
+    question: I work from home. What do I need and how much can I expense for a chair and monitor?
+    relevant: [remote-work-policy#home-working-setup, expense-policy#home-office-equipment]
+  - id: q26
+    type: multi_doc
+    question: During an incident, how often do we update the status page?
+    relevant: [runbook-api-outage#customer-communication, runbook-db-failover#after-the-failover]

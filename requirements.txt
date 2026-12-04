@@ -1,0 +1,13 @@
+# Versions installed and tested on Python 3.13 (macOS arm64), December 2026.
+langchain-core==1.9.0
+langchain-text-splitters==1.2.0
+langchain-chroma==1.2.0
+langchain-ollama==1.2.0
+langchain-huggingface==1.3.0
+chromadb==1.5.9
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+torch==2.15.0
+numpy==2.5.5
+PyYAML==6.0.4
+pytest==9.2.0
